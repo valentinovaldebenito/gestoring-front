@@ -29,7 +29,7 @@ export class LayoutService {
     _config: layoutConfig = {
         preset: 'Aura',
         primary: 'blue',
-        surface: 'stone',
+        surface: 'soho',
         darkTheme: true,
         menuMode: 'static'
     };
