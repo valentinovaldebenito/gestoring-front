@@ -1,1 +1,41 @@
-<span>Facturas is working</span>
+<div class="w-full flex flex-col gap-8">
+    <div class="w-full flex h-[10%] static">
+        <div class="w-1/2 flex items-center">
+            <span class="text-3xl">Productos</span>
+        </div>
+        <div class="w-1/2 flex justify-end items-center">
+            <p-button>
+                <span class="text-gray-100">
+                    Nuevo Producto
+                </span>
+            </p-button>
+        </div>
+    </div>
+    <div
+        class="grid grid-flow-row grid-cols-1 sm:grid-cols-4 gap-1 sm:gap-3 w-full h-[90%] max-h-[90%] overflow-y-auto">
+        @for(producto of productos; track producto.marca){
+        <div class="card flex flex-col gap-3">
+            <div class="flex justify-center items-center h-[150px] w-full rounded-lg"
+                [ngClass]="{'bg-gray-200': !layoutService.isDarkTheme(), 'bg-gray-700': layoutService.isDarkTheme()}">
+                <i class="pi pi-exclamation-circle" style="font-size: 20px"></i>
+            </div>
+            <div class="flex flex-col w-full gap-2">
+                <div class="flex flex-col gap-2 w-full">
+                    <span class="text-lg">Marca: {{producto.marca}}</span>
+                    <span class="text-lg">Descripción: {{producto.descripcion}}</span>
+                </div>
+                <div class="flex flex-col gap-2 w-full">
+                    <span class="text-lg">Precio: {{producto.precio}}</span>
+                    <span class="text-lg">Estado: {{producto.activo ? 'Activo' : 'Inactivo'}}</span>
+                </div>
+            </div>
+            <div class="flex w-full justify-end gap-3">
+                <p-button icon="pi pi-pencil" (click)="editarProducto(producto)" [raised]="true" pTooltip="Editar"
+                    tooltipPosition="top" />
+                <p-button icon="pi pi-trash" (click)="eliminarProducto(producto)" [raised]="true" severity="danger"
+                    pTooltip="Eliminar" tooltipPosition="top" />
+            </div>
+        </div>
+        }
+    </div>
+</div>
